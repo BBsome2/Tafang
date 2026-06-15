@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="description" content="塔防战纪 - 3D塔防策略游戏">
+  <title>塔防战纪</title>
+  <link rel="stylesheet" href="/styles/main.css">
+</head>
+<body>
+  <!-- 游戏画布容器 -->
+  <div id="game-container">
+    <canvas id="game-canvas"></canvas>
+  </div>
+
+  <!-- 顶部状态栏 -->
+  <div id="top-bar">
+    <div class="stat"><span class="stat-icon gold"></span><span id="gold-value">200</span></div>
+    <div class="stat"><span class="stat-icon life"></span><span id="lives-value">20</span></div>
+    <div class="stat"><span class="stat-icon wave"></span><span id="wave-value">0 / 20</span></div>
+  </div>
+
+  <!-- 静音按钮 -->
+  <button id="mute-btn">&#9835;</button>
+
+  <!-- 下一波按钮 -->
+  <button id="next-wave-btn">开始第 1 波</button>
+
+  <!-- 波次公告 -->
+  <div id="wave-announce"></div>
+
+  <!-- 建造面板 -->
+  <div id="build-panel" class="hidden">
+    <div class="panel-title">建造防御塔</div>
+    <div class="tower-option" data-type="arrow">
+      <div class="tower-icon arrow-icon"></div>
+      <div class="tower-info">
+        <div class="tower-name">箭塔</div>
+        <div class="tower-cost">50 金币</div>
+        <div class="tower-desc">攻速快、单体伤害</div>
+      </div>
+    </div>
+    <div class="tower-option" data-type="cannon">
+      <div class="tower-icon cannon-icon"></div>
+      <div class="tower-info">
+        <div class="tower-name">火炮塔</div>
+        <div class="tower-cost">100 金币</div>
+        <div class="tower-desc">范围爆炸、群体清怪</div>
+      </div>
+    </div>
+    <div class="tower-option" data-type="ice">
+      <div class="tower-icon ice-icon"></div>
+      <div class="tower-info">
+        <div class="tower-name">寒冰塔</div>
+        <div class="tower-cost">75 金币</div>
+        <div class="tower-desc">命中减速、控制辅助</div>
+      </div>
+    </div>
+    <button id="close-build-btn" class="close-btn">&times;</button>
+  </div>
+
+  <!-- 升级面板 -->
+  <div id="upgrade-panel" class="hidden">
+    <div class="panel-title" id="upgrade-title">箭塔 Lv.1</div>
+    <div class="upgrade-stats" id="upgrade-stats"></div>
+    <button id="upgrade-btn">升级</button>
+    <button id="sell-btn">出售</button>
+    <button id="close-upgrade-btn" class="close-btn">&times;</button>
+  </div>
+
+  <!-- 开始屏幕 -->
+  <div id="start-screen" class="overlay">
+    <div class="overlay-content">
+      <h1>塔防战纪</h1>
+      <p>在怪物通道两侧建造防御塔</p>
+      <p>保护基地，抵御20波怪物入侵</p>
+      <p style="font-size:13px;color:#888;margin-top:12px;">PC: 鼠标点击建造 | 滚轮缩放<br>移动端: 触屏点击建造</p>
+      <button id="start-btn">开始游戏</button>
+    </div>
+  </div>
+
+  <!-- 游戏结束屏幕 -->
+  <div id="gameover-screen" class="overlay hidden">
+    <div class="overlay-content">
+      <h2 id="gameover-title">基地沦陷</h2>
+      <p id="gameover-msg">怪物突破了防线</p>
+      <p id="gameover-wave"></p>
+      <p id="gameover-record" style="color:#ffd700;"></p>
+      <button id="restart-btn">重新开始</button>
+    </div>
+  </div>
+
+  <!-- 移动端虚拟按钮 -->
+  <div id="mobile-controls">
+    <button class="mobile-btn" id="zoom-in-btn">+</button>
+    <button class="mobile-btn" id="zoom-out-btn">-</button>
+  </div>
+
+  <!-- Three.js 引入 (ES Module) -->
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"
+      }
+    }
+  </script>
+  <script type="module">
+    import * as THREE from 'three';
+    window.THREE = THREE;
+  </script>
+
+  <!-- 游戏模块按顺序加载 -->
+  <script src="js/config.js"></script>
+  <script src="js/core.js"></script>
+  <script src="js/map.js"></script>
+  <script src="js/towers.js"></script>
+  <script src="js/monsters.js"></script>
+  <script src="js/projectile.js"></script>
+  <script src="js/wave.js"></script>
+  <script src="js/economy.js"></script>
+  <script src="js/input.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/game.js"></script>
+</body>
+</html>
